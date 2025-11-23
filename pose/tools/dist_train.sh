@@ -3,20 +3,20 @@
 CONFIG=$1
 GPUS=$2
 
-python -m pip install timm
-python -m pip install einops
-python -m pip install mmcv-full==1.2.2
-python -m pip install numpy --upgrade
-python -m pip install -r requirements.txt
-pip install -e .
+# python -m pip install timm
+# python -m pip install einops
+# python -m pip install mmcv-full==1.2.2
+# python -m pip install numpy --upgrade
+# python -m pip install -r requirements.txt
+# pip install -e .
 
 # COPY ZIPPED DATA
-sudo apt install -y zip
-mkdir /dev/shm/coco_zip
-cp ../../../../dataset/coco/coco.zip /dev/shm/coco_zip
-unzip /dev/shm/coco_zip/coco.zip -d /dev/shm/coco_zip
+# sudo apt install -y zip
+# mkdir /dev/shm/coco_zip
+# cp ../../../../dataset/coco/coco.zip /dev/shm/coco_zip
+# unzip /dev/shm/coco_zip/coco.zip -d /dev/shm/coco_zip
 
-DATA_ROOT="/dev/shm/coco_zip"
+# DATA_ROOT="/dev/shm/coco_zip"
 
 PYTHONPATH="$(dirname $0)/..":$PYTHONPATH \
 
@@ -74,13 +74,5 @@ elif [[ "$1" = @(*32xgpu*) ]]; then
 
 else
     python -m torch.distributed.launch --nproc_per_node=$GPUS --master_port=12345 \
-        $(dirname "$0")/train.py $CONFIG --launcher pytorch --work-dir "$(dirname $0)/../../mmpose-logs" \
-        --cfg-options data_cfg.bbox_file="$DATA_ROOT/person_detection_results/COCO_val2017_detections_AP_H_56_person.json" \
-                data.train.ann_file="$DATA_ROOT/annotations/person_keypoints_train2017.json" \
-                data.train.img_prefix="$DATA_ROOT/train2017/" \
-                data.val.ann_file="$DATA_ROOT/annotations/person_keypoints_val2017.json" \
-                data.val.img_prefix="$DATA_ROOT/val2017/" \
-                data.test.ann_file="$DATA_ROOT/annotations/person_keypoints_val2017.json" \
-                data.test.img_prefix="$DATA_ROOT/val2017/" 
-
+        $(dirname "$0")/train.py $CONFIG --launcher pytorch --work-dir "$(dirname $0)/../../mmpose-logs"
 fi

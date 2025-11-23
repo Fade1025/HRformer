@@ -128,7 +128,7 @@ def main():
 
     # log some basic info
     logger.info(f'Distributed training: {distributed}')
-    logger.info(f'Config:\n{cfg.pretty_text}')
+    # logger.info(f'Config:\n{cfg.pretty_text}')
 
     # set random seeds
     if args.seed is not None:
@@ -152,7 +152,7 @@ def main():
         # checkpoints as meta data
         cfg.checkpoint_config.meta = dict(
             mmpose_version=__version__ + get_git_hash(digits=7),
-            config=cfg.pretty_text,
+            config=cfg.text,
         )
     train_model(
         model,

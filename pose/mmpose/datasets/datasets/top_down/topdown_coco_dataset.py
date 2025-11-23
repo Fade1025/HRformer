@@ -83,19 +83,30 @@ class TopDownCocoDataset(TopDownBaseDataset):
         self.ann_info['lower_body_ids'] = (11, 12, 13, 14, 15, 16)
 
         self.ann_info['use_different_joint_weights'] = False
-        self.ann_info['joint_weights'] = np.array(
-            [
-                1., 1., 1., 1., 1., 1., 1., 1.2, 1.2, 1.5, 1.5, 1., 1., 1.2,
-                1.2, 1.5, 1.5
-            ],
-            dtype=np.float32).reshape((self.ann_info['num_joints'], 1))
-
-        # 'https://github.com/cocodataset/cocoapi/blob/master/PythonAPI/'
-        # 'pycocotools/cocoeval.py#L523'
-        self.sigmas = np.array([
-            .26, .25, .25, .35, .35, .79, .79, .72, .72, .62, .62, 1.07, 1.07,
-            .87, .87, .89, .89
-        ]) / 10.0
+        
+        if self.ann_info['num_joints'] == 17:
+            self.ann_info['flip_pairs'] = [[1, 2], [3, 4], [5, 6], [7, 8], [9, 10],
+                                           [11, 12], [13, 14], [15, 16]]
+            self.ann_info['joint_weights'] = np.array(
+                [
+                    1., 1., 1., 1., 1., 1., 1., 1.2, 1.2, 1.5, 1.5, 1., 1., 1.2,
+                    1.2, 1.5, 1.5
+                ],
+                dtype=np.float32).reshape((self.ann_info['num_joints'], 1))
+            
+            # 'https://github.com/cocodataset/cocoapi/blob/master/PythonAPI/'
+            # 'pycocotools/cocoeval.py#L523'
+            self.sigmas = np.array([
+                .26, .25, .25, .35, .35, .79, .79, .72, .72, .62, .62, 1.07, 1.07,
+                .87, .87, .89, .89
+            ]) / 10.0
+        else:
+            # Fallback for custom number of joints
+            self.ann_info['flip_pairs'] = []
+            self.ann_info['joint_weights'] = np.array(
+                [1.0] * self.ann_info['num_joints'],
+                dtype=np.float32).reshape((self.ann_info['num_joints'], 1))
+            self.sigmas = np.array([0.05] * self.ann_info['num_joints'])
 
         self.coco = COCO(ann_file)
 

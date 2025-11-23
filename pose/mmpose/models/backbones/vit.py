@@ -4,7 +4,8 @@ import torch.nn as nn
 from functools import partial
 import math
 from itertools import repeat
-from torch._six import container_abcs
+# from torch._six import container_abcs
+import collections.abc as container_abcs
 import warnings
 
 from timm.data import IMAGENET_DEFAULT_MEAN, IMAGENET_DEFAULT_STD
